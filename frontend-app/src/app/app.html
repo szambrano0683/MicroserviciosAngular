@@ -1,0 +1,81 @@
+<div class="container">
+
+  <h1>Microservicios - Catálogo</h1>
+
+  <button (click)="recargarTodo()">🔄 Recargar listas</button>
+
+  <!-- ===================== -->
+  <!-- CATEGORÍAS -->
+  <!-- ===================== -->
+  <div class="card">
+    <h2>Categorías</h2>
+
+    <input
+      type="text"
+      placeholder="Nombre de la categoría"
+      [(ngModel)]="categoriaNombre">
+
+    <button (click)="crearCategoria()">Agregar categoría</button>
+
+    <ul>
+<li class="item-row" *ngFor="let c of categorias">
+  <span>{{ c.id }} - {{ c.nombre }}</span>
+
+  <div class="actions">
+    <button class="btn-edit" (click)="editarCategoria(c)">✏️</button>
+    <button class="btn-delete" (click)="eliminarCategoria(c.id)">🗑️</button>
+  </div>
+</li>
+
+    </ul>
+  </div>
+
+  <!-- ===================== -->
+  <!-- PRODUCTOS -->
+  <!-- ===================== -->
+  <div class="card">
+    <h2>Productos</h2>
+
+    <input
+      type="text"
+      placeholder="Nombre del producto"
+      [(ngModel)]="productoNombre">
+
+    <input
+      type="text"
+      placeholder="Precio"
+      [(ngModel)]="productoPrecio">
+
+    <select [(ngModel)]="productoCategoriaId">
+      <option [ngValue]="null">Seleccione categoría</option>
+      <option *ngFor="let c of categorias" [ngValue]="c.id">
+        {{ c.nombre }}
+      </option>
+    </select>
+
+    <button (click)="crearProducto()">Agregar producto</button>
+
+    <hr>
+
+    <input
+      type="text"
+      placeholder="Buscar producto"
+      [(ngModel)]="busqueda">
+
+    <ul>
+<li class="item-row" *ngFor="let p of productosFiltrados()">
+  <span>
+    {{ p.id }} - {{ p.nombre }} — ${{ p.precio }}
+  </span>
+
+  <div class="actions">
+    <button class="btn-edit" (click)="editarProducto(p)">✏️</button>
+    <button class="btn-delete" (click)="eliminarProducto(p.id)">🗑️</button>
+  </div>
+</li>
+
+
+    </ul>
+  </div>
+
+</div>
